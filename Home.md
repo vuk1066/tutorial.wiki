@@ -126,6 +126,9 @@ retrieveX();
 var boundGetX = retrieveX.bind(module);
 boundGetX(); // 81
 ```
+## What is the difference between == and ===?
+
+== is the abstract equality operator while === is the strict equality operator. 
 
 
 
