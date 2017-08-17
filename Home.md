@@ -1,0 +1,137 @@
+# Good to knows: 
+:monkey:
+
+## What is event delegation
+
+**Event delegation** refers to the process of using event propagation (bubbling) to handle events at a higher level in the DOM than the element on which the event originated. It allows us to attach a single event listener for elements that exist now or in the future.
+
+**Event bubbling** directs an event to its intended target, it works like this: A button is clicked and the event is directed to the button. If an event handler is set for that object, the event is triggered. If no event handler is set for that object, the event bubbles up (like a bubble in water) to the objects parent.
+
+Event delegation allows you to avoid adding event listeners to specific nodes;  instead, the event listener is added to one parent.
+
+```
+document.getElementById("myDiv").addEventListener("click",function(e) {
+  // e.target was the clicked element
+  if (e.target && e.target.matches("a.classA")) {
+    console.log("Anchor element clicked!");
+  }
+});
+```
+
+## What is 'this'?
+In JavaScript *this* is the current execution context of a function.
+
+```
+var numbers = {  
+   numberA: 5,
+   numberB: 10,
+   sum: function() {
+       return this.numberA + this.numberB;
+   }
+};
+var test = numbers.sum();
+console.log(test);
+```
+
+## Function invocation types
+Invocation of a function is executing the code that makes the body of a function, or simply calling the function.
+
+1. function invocation: alert('Hello World!')
+
+2. method invocation: console.log('Hello World!')
+
+3. constructor invocation: new RegExp('\\d')
+
+4. indirect invocation: alert.call(undefined, 'Hello World!')
+
+### Strict mode
+
+The strict mode was introduced in ECMAScript 5.1, which is a restricted variant of JavaScript. It provides better security and stronger error checking.
+To enable the strict mode, place the directive 'use strict' at the top of a function body.
+
+Once enable, the strict mode mode affects the execution context, making this to be undefined in a regular function invocation. The execution context is not the global object anymore.
+
+```
+function multiply(a, b) {  
+  'use strict'; // enable the strict mode
+  console.log(this === undefined); // => true
+  return a * b;
+}
+// multiply() function invocation with strict mode enabled
+// this in multiply() is undefined
+multiply(2, 5); // => 10  
+```
+
+## How does prototypal inheritance work?
+
+In JavaScript, all functions are also objects, which means that they can have properties. And as it so happens, they all have a property called `prototype`, which is also an object.
+
+```
+function Dog() {
+}
+Dog.prototype.bark = function() {
+ console.log(‘woof!’);
+};
+var fido = new Dog();
+fido.bark(); // ‘woof!’
+```
+
+by placing bark on Dog.prototype, we made it available to all instances of Dog.
+
+Methods aren’t copied from parent to child. Instead, children have an “invisible link” (prototype chain) back to their parent object.
+
+```
+var parent = {
+ foo: function() {
+ console.log(‘bar’);
+ }
+};
+var child = Object.create( parent );
+child.hasOwnProperty(‘foo’); // false
+child.foo(); // ‘bar’
+```
+
+## What’s the difference between .call and .apply?
+
+Both .call and .apply are used to invoke functions and the first parameter will be used as the value of this within the function. However, .call takes in a comma-separated arguments as the next arguments while .apply takes in an array of arguments as the next argument. An easy way to remember this is C for call and comma-separated and A for apply and array of arguments.
+
+```
+function add(a, b) {
+  return a + b;
+}
+console.log(add.call(null, 1, 2)) // 3
+console.log(add.apply(null, [1, 2])) // 3
+```
+
+## Creating a bound function
+
+The simplest use of bind() is to make a function that, no matter how it is called, is called with a particular this value. A common mistake for new JavaScript programmers is to extract a method from an object, then to later call that function and expect it to use the original object as its this (e.g. by using that method in callback-based code). Without special care, however, the original object is usually lost. Creating a bound function from the function, using the original object, neatly solves this problem:
+
+```
+this.x = 9;    // this refers to global "window" object here in the browser
+var module = {
+  x: 81,
+  getX: function() { return this.x; }
+};
+
+module.getX(); // 81
+
+var retrieveX = module.getX;
+retrieveX();   
+// returns 9 - The function gets invoked at the global scope
+
+// Create a new function with 'this' bound to module
+// New programmers might confuse the
+// global var x with module's property x
+var boundGetX = retrieveX.bind(module);
+boundGetX(); // 81
+```
+
+
+
+
+
+
+
+
+
