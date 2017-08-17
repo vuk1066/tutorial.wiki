@@ -91,6 +91,33 @@ child.hasOwnProperty(‘foo’); // false
 child.foo(); // ‘bar’
 ```
 
+```
+
+function Rectangle( width, height ) {
+ this.width = width;
+ this.height = height;
+}
+Rectangle.prototype.area = function() {
+ return this.width * this.height;
+};
+
+var rect = new Rectangle( 3, 4 );
+rect.area(); // 12
+
+function Square( length ) {
+ this.width = this.height = length;
+}
+Square.prototype = Object.create( Rectangle.prototype );
+
+var square = new Square( 4 );
+square.area(); // 16
+
+Square.prototype.diagonal = function() {
+ return Math.sqrt( this.area() * 2 );
+};
+
+```
+
 ## What’s the difference between .call and .apply?
 
 Both .call and .apply are used to invoke functions and the first parameter will be used as the value of this within the function. However, .call takes in a comma-separated arguments as the next arguments while .apply takes in an array of arguments as the next argument. An easy way to remember this is C for call and comma-separated and A for apply and array of arguments.
