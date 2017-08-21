@@ -66,6 +66,8 @@ multiply(2, 5); // => 10
 
 In JavaScript, all functions are also objects, which means that they can have properties. And as it so happens, they all have a property called `prototype`, which is also an object.
 
+JavaScript supports inheritance only through the prototype property. In case of an inherited object, the prototype property points to the object’s parent. 
+
 ```
 function Dog() {
 }
@@ -156,7 +158,6 @@ boundGetX(); // 81
 ## What is the difference between == and ===?
 
 == is the abstract equality operator while === is the strict equality operator. 
-
 
 
 
