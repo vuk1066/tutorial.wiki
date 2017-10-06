@@ -21,6 +21,8 @@ document.getElementById("myDiv").addEventListener("click",function(e) {
 ## What is 'this'?
 In JavaScript *this* is the current execution context of a function.
 
+When a function executes it gets the this property - a variable with the value of the object that invokes the function where this is used.
+
 ```
 var numbers = {  
    numberA: 5,
