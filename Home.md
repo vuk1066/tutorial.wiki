@@ -252,7 +252,7 @@ Being able to change drawings is very important for some programs; e.g. drafting
 
 Getting great animation performance for user-manipulation via mouse drags is easier with Canvas than SVG.
 
-** Canvas **
+**Canvas**
 
 * a javascript API for drawing vector graphics to a bitmap of a specific size
 * Pixel based (Dynamic .png)
@@ -261,7 +261,7 @@ Getting great animation performance for user-manipulation via mouse drags is eas
 * Event model/user interaction is granular (x,y)
 * Performance is better with smaller surface, a larger number of objects (>10k), or both
 
-** SVG **
+**SVG**
 
 * a document format for scalable vector graphics
 * Shape based
