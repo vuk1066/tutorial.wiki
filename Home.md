@@ -195,6 +195,29 @@ console.log('The second point is ' + new ColorPoint(2, 10, 'green')) //The secon
 console.log('The default color point is ' + ColorPoint.default()) //The default color point is
 ```
 
+## Arrow function
+
+- has an implicit return
+- does not create a new context (no need to .bind ```this```)
+
+```
+this.setState((nextState) => {
+  console.log(nextState)
+  return {
+    repos: repos
+  }
+});
+```
+
+becomes this:
+
+```
+this.setState((nextState) => console.log(nextState) || ({
+  repos: repos
+}));
+````
+
+
 
 
 
