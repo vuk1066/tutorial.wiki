@@ -240,6 +240,23 @@ A Web page is a document. This document can be either displayed in the browser w
 
 The short example above, is written in JavaScript, but it uses the DOM to access the document and its elements. The DOM is not a programming language, but without it, the JavaScript language wouldn't have any model or notion of web pages, HTML documents, XML documents, and their component parts (e.g. elements). Every element in a document—the document as a whole, the head, tables within the document, table headers, text within the table cells—is part of the document object model for that document, so they can all be accessed and manipulated using the DOM and a scripting language like JavaScript.
 
+## SVG versus Canvas
+
+SVG is XML based, which means that every element is available within the SVG DOM. You can attach JavaScript event handlers for an element. ... If attributes of an SVG object are changed, the browser can automatically re-render the shape. Canvas is rendered pixel by pixel.
+
+SVG is like a "draw" program. The drawing is specified as drawing instructions for each shape and any part of any shape can be changed. Drawings are shape-oriented.
+
+Canvas is like a "paint" program. Once the pixels hit the screen, that is your drawing. You cannot change shapes except by overwriting them with other pixels. Paintings are pixel-oriented.
+
+Being able to change drawings is very important for some programs; e.g. drafting apps, diagramming tools, etc. So SVG has an advantage here.
+
+Getting great animation performance for user-manipulation via mouse drags is easier with Canvas than SVG.
+
+SVG is quicker and uses less memory.
+
+SVG is a document format for scalable vector graphics.
+Canvas is a javascript API for drawing vector graphics to a bitmap of a specific size
+
 
 
 
