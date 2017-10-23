@@ -252,10 +252,23 @@ Being able to change drawings is very important for some programs; e.g. drafting
 
 Getting great animation performance for user-manipulation via mouse drags is easier with Canvas than SVG.
 
-SVG is quicker and uses less memory.
+# Canvas
 
-SVG is a document format for scalable vector graphics.
-Canvas is a javascript API for drawing vector graphics to a bitmap of a specific size
+a javascript API for drawing vector graphics to a bitmap of a specific size
+Pixel based (Dynamic .png)
+Single HTML element.(Inspect element in Developer tool. You can see only canvas tag)
+Modified through script only
+Event model/user interaction is granular (x,y)
+Performance is better with smaller surface, a larger number of objects (>10k), or both
+
+# SVG
+
+a document format for scalable vector graphics
+Shape based
+Multiple graphical elements, which become part of the DOM
+Modified through script and CSS
+Event model/user interaction is abstracted (rect, path)
+Performance is better with smaller number of objects (<10k), a larger surface, or both
 
 
 
