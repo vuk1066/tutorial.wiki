@@ -270,6 +270,15 @@ Getting great animation performance for user-manipulation via mouse drags is eas
 * Event model/user interaction is abstracted (rect, path)
 * Performance is better with smaller number of objects (<10k), a larger surface, or both
 
+## Progressive Enhancement and Graceful Degradation?
+
+The direction from a chosen **baseline** for each concept is different.
+
+Graceful Degradation starts at a ideal user experience level and decreases depending on user agent capabilities down to a minimum level, catering for agents that don't support certain features used by the baseline.
+When you build something cool but it is not supported in every browser so you need to apply patches.
+
+Progressive Enhancement starts at a broad minimum user experience and increases depending on user agent capabilities up to a more capable level, catering for agents that support more advanced features than the baseline. 
+Building something that just works, on an entry level, everywhere, through the most basic methods available, to provide all the functionality that the user needs.
 
 
 
