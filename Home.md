@@ -223,6 +223,11 @@ A headless browser is a web browser without a graphical user interface.
 
 Headless browsers provide automated control of a web page in an environment similar to popular web browsers, but are executed via a command-line interface or using network communication. They are particularly useful for testing web pages as they are able to render and understand HTML the same way a browser would, including styling elements such as page layout, colour, font selection and execution of JavaScript and AJAX which are usually not available when using other testing methods.
 
+## Snapshot Testing
+
+Snapshot tests are a very useful tool whenever you want to make sure your UI does not change unexpectedly.
+A typical snapshot test case for a mobile app renders a UI component, takes a screenshot, then compares it to a reference image stored alongside the test. The test will fail if the two images do not match: either the change is unexpected, or the screenshot needs to be updated to the new version of the UI component.
+
 
 
 
