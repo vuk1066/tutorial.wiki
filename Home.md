@@ -163,6 +163,18 @@ boundGetX(); // 81
 
 ## Classes
 
+JavaScript classes provide a much simpler and clearer syntax to create objects and deal with inheritance.
+
+Classes are in fact "special functions", and just as you can define function expressions and function declarations, the class syntax has two components: class expressions and class declarations.
+
+An important difference between function declarations and class declarations is that function declarations are hoisted and class declarations are not. 
+
+The bodies of class declarations and class expressions are executed in strict mode
+
+The constructor method is a special method for creating and initializing an object created with a class. There can only be one special method with the name "constructor" in a class.
+
+A constructor can use the super keyword to call the constructor of a parent class.
+
 ```
 class Point {
     constructor(x, y) {
@@ -279,7 +291,6 @@ When you build something cool but it is not supported in every browser so you ne
 
 Progressive Enhancement starts at a broad minimum user experience and increases depending on user agent capabilities up to a more capable level, catering for agents that support more advanced features than the baseline. 
 Building something that just works, on an entry level, everywhere, through the most basic methods available, to provide all the functionality that the user needs.
-
 
 
 
