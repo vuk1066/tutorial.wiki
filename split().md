@@ -1,4 +1,4 @@
-# Javascript split() method
+# Javascript(ES6) split() method
 
 The **split()** method splits a String object into an array of strings by separating the string into substrings, using a specified separator string to determine where to make each split.
 
