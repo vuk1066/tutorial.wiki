@@ -20,6 +20,10 @@ document.getElementById("myDiv").addEventListener("click",function(e) {
 
 ## What is 'this'?
 In JavaScript *this* is the current execution context of a function.
+When used outside of any function, this refers to the global object (even in "use strict" mode)
+In the browser, that would be *window*.
+In Node REPL it is *global*
+Within Node module it is *module.exports*
 
 When a function executes it gets the this property - a variable with the value of the object that invokes the function where this is used.
 
@@ -33,6 +37,16 @@ var numbers = {
 };
 var test = numbers.sum();
 console.log(test);
+```
+
+```
+function Person (name) {
+   console.log(this);  // Person {}
+   this.name = name;
+   console.log(this);  // Person {name: 'Jane'}
+}
+
+const person = new Person('Jane');
 ```
 
 ## Function invocation types
