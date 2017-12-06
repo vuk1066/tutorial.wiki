@@ -140,6 +140,8 @@ Square.prototype.diagonal = function() {
 
 Both .call and .apply are used to invoke functions and the first parameter will be used as the value of this within the function. However, .call takes in a comma-separated arguments as the next arguments while .apply takes in an array of arguments as the next argument. An easy way to remember this is C for call and comma-separated and A for apply and array of arguments.
 
+```.call``` is defined on the function prototype, and therefore available on every function
+
 ```
 function add(a, b) {
   return a + b;
@@ -188,6 +190,8 @@ The bodies of class declarations and class expressions are executed in strict mo
 The constructor method is a special method for creating and initializing an object created with a class. There can only be one special method with the name "constructor" in a class.
 
 A constructor can use the super keyword to call the constructor of a parent class.
+
+Class bodies are implicitly in strict mode
 
 ```
 class Point {
