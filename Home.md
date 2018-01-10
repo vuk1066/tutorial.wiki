@@ -149,6 +149,9 @@ function add(a, b) {
 console.log(add.call(null, 1, 2)) // 3
 console.log(add.apply(null, [1, 2])) // 3
 ```
+Only if you use call or apply you can modify the this context inside the function.
+
+Unlike other languages - in JavaScript this does not refer to the current object - rather to the execution context and can be set by the caller.
 
 ## Creating a bound function
 
